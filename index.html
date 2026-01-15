@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini 提示词生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gemini 提示词生成器</h1>
+            <p>秒级生成专业 AI 绘画提示词</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <label for="subject">主题 / 核心画面</label>
+                <textarea id="subject" placeholder="例如：一只在未来温室里的可爱机器人园丁..." rows="3"></textarea>
+            </div>
+
+            <div class="options-grid">
+                <div class="option-group">
+                    <label>艺术风格 (Style)</label>
+                    <select id="style">
+                        <option value="">默认 (Default)</option>
+                        <option value="Photorealistic, 8k, highly detailed">写实照片 (Photorealistic)</option>
+                        <option value="Cinematic, movie header, dramatic">电影质感 (Cinematic)</option>
+                        <option value="3D render, Unreal Engine 5, ray tracing">3D 渲染 (Unreal Engine)</option>
+                        <option value="Digital art, concept art, trending on ArtStation">数字艺术 (Digital Art)</option>
+                        <option value="Cyberpunk, neon lights, futuristic">赛博朋克 (Cyberpunk)</option>
+                        <option value="Oil painting, textured, impressionistic">油画风格 (Oil Painting)</option>
+                        <option value="Anime style, Studio Ghibli, vibrant">动漫风格 (Anime/Ghibli)</option>
+                        <option value="Minimalist, flat design, vector art">极简/扁平 (Minimalist)</option>
+                        <option value="Chinese ink painting, watercolor">水墨/水彩 (Ink/Watercolor)</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>光影效果 (Lighting)</label>
+                    <select id="lighting">
+                        <option value="">默认</option>
+                        <option value="Soft natural lighting, golden hour">黄金时刻 (Golden Hour)</option>
+                        <option value="Cinematic lighting, dramatic shadows">电影布光 (Cinematic)</option>
+                        <option value="Volumetric lighting, god rays">丁达尔光/体积光 (God Rays)</option>
+                        <option value="Neon lighting, vibrant colors">霓虹灯光 (Neon)</option>
+                        <option value="Dark, moody, low key">暗调/情绪 (Dark & Moody)</option>
+                        <option value="Bright, diffuse, high key">明亮/高调 (Bright & Airy)</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>镜头视角 (Camera)</label>
+                    <select id="camera">
+                        <option value="">默认</option>
+                        <option value="Wide angle, panoramic view">广角/全景 (Wide Angle)</option>
+                        <option value="Macro lens, extreme close-up, bokeh">微距特写 (Macro)</option>
+                        <option value="Drone view, aerial photography">上帝视角/航拍 (Aerial)</option>
+                        <option value="Low angle shot, imposing">低角度仰拍 (Low Angle)</option>
+                        <option value="Portrait lens, 85mm, depth of field">人像虚化 (85mm Bokeh)</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>画面比例 (Ratio)</label>
+                    <select id="ar">
+                        <option value="">正方形 (1:1)</option>
+                        <option value="--ar 16:9">宽屏风景 (16:9)</option>
+                        <option value="--ar 9:16">手机竖屏 (9:16)</option>
+                        <option value="--ar 3:2">经典相机 (3:2)</option>
+                        <option value="--ar 21:9">电影超宽 (21:9)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="advanced-section">
+                <details>
+                    <summary>高级选项：AI 智能润色</summary>
+                    <div class="api-box">
+                       <label for="apiKey">Gemini API Key (留空则使用本地模板模式)</label>
+                       <input type="password" id="apiKey" placeholder="在此粘贴你的 Key (AIzaSy...)">
+                       <p class="hint">您的 Key 仅保存在本地浏览器中，不会传给服务器。</p>
+                       <div class="checkbox-group">
+                           <input type="checkbox" id="useAI" disabled>
+                           <label for="useAI" id="useAILabel" style="opacity: 0.5;">启用 Gemini AI 智能扩写</label>
+                       </div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="actions">
+                <button id="generateBtn" class="primary-btn">✨ 生成魔法提示词</button>
+            </div>
+
+            <div class="output-section">
+                <label>最终提示词 (Final Prompt)</label>
+                <div class="output-wrapper">
+                    <textarea id="output" readonly placeholder="生成的英文提示词将显示在这里..."></textarea>
+                    <button id="copyBtn" class="icon-btn" title="复制到剪贴板">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
